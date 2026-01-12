@@ -17,6 +17,7 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
+     { path: '/', label: 'Home' }, 
     { path: '/about', label: 'About Us' },
     { path: '/courses', label: 'Courses' },
     { path: '/services', label: 'Services' },
@@ -31,20 +32,19 @@ const Navbar = () => {
     <motion.nav
       className={`navbar ${isScrolled ? 'scrolled' : ''}`}
       initial={false}
-      animate={{ backgroundColor: isScrolled ? 'rgba(24, 67, 142, 0.95)' : 'rgba(24, 67, 142, 1)' }}
-      transition={{ duration: 0.3 }}
     >
       <div className="navbar-container">
         <Link to="/" className="logo">
-          <img src="/images/Copilot_20251115_184623.png" alt="AasaanTech Academy Logo" />
+          <img src="/images/Copilot_20251115_184623.png" alt="AasaanTech Academy" />
           <div className="brand-text">
             <div className="brand-line">
               <span className="aasaan">Aasaan</span>
               <span className="tech">Tech</span>
             </div>
-            <div className="academy">— Academy —</div>
+            <span className="academy">— Academy —</span>
           </div>
         </Link>
+
         <div className="nav-links">
           {navLinks.map((link) => (
             <Link
@@ -72,6 +72,7 @@ const Navbar = () => {
           </span>
         </button>
       </div>
+
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -79,7 +80,7 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           >
             {navLinks.map((link) => (
               <Link
@@ -91,6 +92,7 @@ const Navbar = () => {
                 {link.label}
               </Link>
             ))}
+
             <Link
               to="/login"
               className="mobile-sign-in-btn"
@@ -106,4 +108,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
